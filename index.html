@@ -46,6 +46,7 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem}
 .pos{color:var(--c);font-size:.9rem;font-weight:600;margin-bottom:.6rem}
 .card p:last-child{color:var(--muted);font-size:.93rem}
 
+.owner{font-size:.9rem;margin-bottom:.6rem}
 .quiz{max-width:680px;background:var(--panel);border:1px solid #e8c16a66;border-radius:18px;padding:clamp(1.3rem,4vw,2.5rem);box-shadow:0 0 45px #4fd8ff22;margin:auto}
 .quiz h3{font-size:1.35rem;margin:.6rem 0 1.2rem}
 .opts{display:grid;gap:.7rem}
@@ -62,7 +63,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2.5rem 0;bo
 </head>
 <body>
 <div class="wrap">
-  <nav><a href="#characters">Χαρακτήρες</a><a href="#quiz">Quiz</a></nav>
+  <nav><a href="#characters">Χαρακτήρες</a><a href="#weapons">13 Month Series</a><a href="#quiz">Quiz</a></nav>
 
   <header class="hero">
     <div>
@@ -83,6 +84,17 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2.5rem 0;bo
       <p class="sub">Διάλεξε θέση για να δεις ποιοι την καλύπτουν.</p>
       <div class="filters" id="filters" role="group" aria-label="Φίλτρο ανά θέση"></div>
       <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="weapons">
+      <h2>13 Month Series</h2>
+      <p class="sub">Θρυλικά όπλα του τεχνίτη Ashul Edwaru, που δίνονται σε πριγκίπισσες του Jahad. Προσοχή: περιέχει ελαφριά spoilers από το webtoon.</p>
+      <div class="grid">
+        <article class="card" style="--c:#9db4ff"><h3>Black March</h3><p class="pos">Needle (βελόνα)</p><p class="owner">Κάτοχος: Yuri Jahad, η οποία το δανείζει στον Bam</p><p>Το πρώτο όπλο της σειράς που γνωρίζουμε. Με αυτό ξεκινά η ανάβαση του Bam να τραβά τα βλέμματα.</p></article>
+        <article class="card" style="--c:#63e6b0"><h3>Green April</h3><p class="pos">Γάντζος</p><p class="owner">Κάτοχος: Anaak Jahad</p><p>Κληρονομιά από τη μητέρα της Anaak, που ήταν και η ίδια πριγκίπισσα του Jahad.</p></article>
+        <article class="card" style="--c:#e8c16a"><h3>Golden November</h3><p class="pos">S-Rank όπλο</p><p class="owner">Κάτοχος: Adori Jahad</p><p>Θεωρείται το ισχυρότερο της σειράς και το μόνο με κατάταξη S.</p></article>
+        <article class="card" style="--c:#e6edf7"><h3>Colorless December</h3><p class="pos">Άγνωστος τύπος</p><p class="owner">Κάτοχος: Enne Jahad</p><p>Ένα από τα πιο μυστηριώδη όπλα. Βρίσκεται σφραγισμένο μαζί με την κάτοχό του.</p></article>
+      </div>
     </section>
 
     <section id="quiz">
