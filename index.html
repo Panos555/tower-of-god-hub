@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tower of God: Climber's Guide</title>
+<style>
+:root{color-scheme:dark;--bg:#040814;--panel:#0a1430;--line:#1d3360;--text:#dbe8ff;--muted:#93a8cf;--shinsu:#4fd8ff;--gold:#e8c16a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 0,#10265a 0,var(--bg) 55rem) var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,"Palatino Linotype",serif;line-height:1.15}
+a{color:inherit}
+.wrap{width:min(1100px,92%);margin:auto}
+nav{display:flex;gap:1.5rem;justify-content:flex-end;padding:1.2rem 0}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--shinsu)}
+
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center;min-height:78vh}
+h1{font-size:clamp(2.6rem,7vw,5rem);color:var(--gold);text-shadow:0 0 30px #e8c16a55;margin-bottom:1.2rem}
+.hero p{max-width:36rem;color:var(--muted);margin-bottom:1rem}
+.btn{display:inline-block;font:inherit;cursor:pointer;text-decoration:none;padding:.65rem 1.3rem;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);transition:.2s}
+.btn:hover{border-color:var(--shinsu);box-shadow:0 0 16px #4fd8ff66}
+.btn[aria-pressed="true"],.btn.gold{background:var(--gold);border-color:var(--gold);color:#14100a;font-weight:600}
+:focus-visible{outline:2px solid var(--shinsu);outline-offset:3px}
+
+/* Ο Πύργος */
+.tower{position:relative;width:150px;height:min(62vh,460px);margin:auto}
+.tower i{display:block;height:10%;margin:0 auto;border:1px solid #4fd8ff66;border-bottom:0;background:linear-gradient(90deg,#07102a,#17356f,#07102a);box-shadow:0 0 18px #4fd8ff33}
+.tower i:after{content:"";display:block;width:45%;height:3px;margin:12% auto;background:var(--shinsu);box-shadow:0 0 12px var(--shinsu)}
+.tower b{position:absolute;top:-22px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 0 25px 10px var(--gold);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 45px 18px var(--gold)}}
+
+section{padding:4.5rem 0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem}
+.sub{color:var(--muted);margin-bottom:1.8rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
+.card{--c:var(--shinsu);background:linear-gradient(170deg,#0f1f47,var(--panel) 60%);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px 6px 18px 18px;padding:1.3rem;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--c);box-shadow:0 0 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.sigil{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--c);color:var(--c);font:700 1.3rem Georgia,serif;box-shadow:inset 0 0 18px color-mix(in srgb,var(--c) 45%,transparent);margin-bottom:1rem}
+.sigil{position:relative;overflow:hidden}
+.sigil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.sigil.has{width:100%;height:260px;border-radius:12px}
+.card h3{font-size:1.2rem;margin-bottom:.2rem}
+.pos{color:var(--c);font-size:.9rem;font-weight:600;margin-bottom:.6rem}
+.card p:last-child{color:var(--muted);font-size:.93rem}
+
+.quiz{max-width:680px;background:var(--panel);border:1px solid #e8c16a66;border-radius:18px;padding:clamp(1.3rem,4vw,2.5rem);box-shadow:0 0 45px #4fd8ff22;margin:auto}
+.quiz h3{font-size:1.35rem;margin:.6rem 0 1.2rem}
+.opts{display:grid;gap:.7rem}
+.opts .btn{text-align:left;border-radius:12px}
+.bar{height:5px;background:var(--line);border-radius:5px;margin-bottom:1.2rem}
+.bar span{display:block;height:100%;background:var(--shinsu);box-shadow:0 0 10px var(--shinsu);border-radius:5px;transition:width .3s}
+.result h3{font-size:2.2rem;color:var(--gold)}
+.result p{margin-bottom:1.2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:2.5rem 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center;padding:2rem 0}.tower{height:280px;margin-top:2rem}nav{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="#characters">Χαρακτήρες</a><a href="#quiz">Quiz</a></nav>
+
+  <header class="hero">
+    <div>
+      <h1>Tower of God: Climber's Guide</h1>
+      <p>Λένε ότι στην κορυφή του Πύργου υπάρχουν όλα όσα θα μπορούσες να ευχηθείς: πλούτος, δόξα, δύναμη, ακόμα και ο ουρανός με τα αστέρια.</p>
+      <p>Για να φτάσεις εκεί, ανεβαίνεις όροφο τον όροφο, περνώντας θανάσιμες δοκιμασίες σε έναν κόσμο γεμάτο shinsu. Κανείς δεν τα καταφέρνει μόνος. Κάθε ομάδα χρειάζεται τις σωστές θέσεις.</p>
+      <a class="btn gold" href="#quiz">Βρες τη θέση σου</a>
+    </div>
+    <div class="tower" aria-hidden="true">
+      <b></b>
+      <i style="width:28%"></i><i style="width:34%"></i><i style="width:40%"></i><i style="width:47%"></i><i style="width:55%"></i><i style="width:63%"></i><i style="width:72%"></i><i style="width:81%"></i><i style="width:90%"></i><i style="width:100%"></i>
+    </div>
+  </header>
+
+  <main>
+    <section id="characters">
+      <h2>Οι αναρριχητές</h2>
+      <p class="sub">Διάλεξε θέση για να δεις ποιοι την καλύπτουν.</p>
+      <div class="filters" id="filters" role="group" aria-label="Φίλτρο ανά θέση"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="quiz">
+      <div class="quiz">
+        <h2>Which Position Are You?</h2>
+        <div id="quizBody" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer>Fan-made οδηγός. Το Tower of God είναι έργο του SIU.</footer>
+</div>
+
+<script>
+const COLORS={"Wave Controller":"#4fd8ff","Light Bearer":"#ffe27a","Spear Bearer":"#ff8a6b","Fisherman":"#63e6b0","Guide":"#c59bff"};
+const CHARS=[
+["Twenty-Fifth Bam","Wave Controller","Ένα αγόρι που μπήκε στον Πύργο ψάχνοντας τη Rachel. Το ταλέντο του στο shinsu ξεπερνά κάθε προσδοκία."],
+["Khun Aguero Agnis","Light Bearer","Ιδιοφυής στρατηγικός από την οικογένεια Khun. Ψυχρός υπολογιστής, αλλά πιστός στους φίλους του."],
+["Rak Wraithraiser","Spear Bearer","Τεράστιος κροκόδειλος-κυνηγός με ακόμα μεγαλύτερο εγωισμό. Φωνάζει τους άλλους «χελώνες»."],
+["Endorsi Jahad","Fisherman","Πριγκίπισσα του Jahad, περήφανη και θανάσιμα ικανή στη μάχη σώμα με σώμα."],
+["Yuri Jahad","Fisherman","Πανίσχυρη Ranker και πριγκίπισσα. Δανείζει στον Bam το θρυλικό Black March."],
+["Hwaryun","Guide","Αινιγματική κοκκινομάλλα που βλέπει τον δρόμο που πρέπει να ακολουθήσει κανείς."],
+["Anaak Jahad","Fisherman","Ορμητική μαχήτρια που κουβαλά την κληρονομιά της μητέρας της και το Green April."],
+["Yeon Yihwa","Wave Controller","Κόρη της οικογένειας Yeon με εκρηκτικό έλεγχο της φωτιάς και εξίσου εκρηκτική ιδιοσυγκρασία."],
+["Laure","Wave Controller","Μοιάζει να κοιμάται συνέχεια, όμως είναι εξαιρετικά ικανός χειριστής του shinsu."],
+["Rachel","Light Bearer","Η κοπέλα που ήθελε να δει τα αστέρια. Ένας από τους πιο συζητημένους χαρακτήρες της σειράς."],
+["Khun Ran","Spear Bearer","Συγγενής του Khun με ηλεκτρική ορμή, γρήγορος και οξύθυμος."],
+["Urek Mazino","Fisherman","Ένας από τους ισχυρότερους του Πύργου, με χαλαρό ύφος και τρομακτική δύναμη."]
+];
+
+// Όνομα αρχείου εικόνας για κάθε χαρακτήρα (στον ίδιο φάκελο με το index.html)
+const IMG={"Twenty-Fifth Bam":"bam","Khun Aguero Agnis":"khun","Rak Wraithraiser":"rak","Endorsi Jahad":"endorsi","Yuri Jahad":"yuri","Hwaryun":"hwaryun","Anaak Jahad":"anaak","Yeon Yihwa":"yihwa","Laure":"laure","Rachel":"rachel","Khun Ran":"ran","Urek Mazino":"urek"};
+
+const grid=document.getElementById("grid"),filters=document.getElementById("filters");
+function show(pos){
+  grid.innerHTML=CHARS.filter(c=>pos==="All"||c[1]===pos).map(([n,p,d])=>{
+    const initials=n.split(/[ -]/).slice(0,2).map(w=>w[0]).join("");
+    return `<article class="card" style="--c:${COLORS[p]}"><div class="sigil" >${initials}<img src="${IMG[n]}.jpg" alt="${n}" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></div><h3>${n}</h3><p class="pos">${p}</p><p>${d}</p></article>`;
+  }).join("");
+  [...filters.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===pos));
+}
+["All",...Object.keys(COLORS)].forEach(p=>{
+  const b=document.createElement("button");
+  b.className="btn";b.textContent=p;b.onclick=()=>show(p);filters.append(b);
+});
+show("All");
+
+const QUIZ=[
+["Μια δοκιμασία ξεκινά. Τι κάνεις πρώτα;",[["Ορμάω μπροστά και τους αντιμετωπίζω","Fisherman"],["Αναλύω την κατάσταση και φτιάχνω σχέδιο","Light Bearer"],["Στοχεύω από μακριά τον πιο επικίνδυνο","Spear Bearer"],["Ελέγχω τον χώρο και προστατεύω την ομάδα","Wave Controller"],["Ακολουθώ το ένστικτό μου για τον σωστό δρόμο","Guide"]]],
+["Ποιο είναι το μεγαλύτερο προσόν σου;",[["Ακρίβεια και υπομονή","Spear Bearer"],["Διαίσθηση","Guide"],["Θάρρος και αντοχή","Fisherman"],["Μυαλό και οργάνωση","Light Bearer"],["Συγκέντρωση και εσωτερική δύναμη","Wave Controller"]]],
+["Τι ρόλο έχεις στην παρέα σου;",[["Αυτός που ξέρει προς τα πού πάμε","Guide"],["Ο στρατηγός","Light Bearer"],["Αυτός που στηρίζει και ισορροπεί τους άλλους","Wave Controller"],["Αυτός που μπαίνει πρώτος","Fisherman"],["Ο ήσυχος που χτυπά διάνα την κατάλληλη στιγμή","Spear Bearer"]]]
+];
+const RESULTS={
+"Wave Controller":"Χειρίζεσαι το shinsu και ρυθμίζεις τη ροή της μάχης. Η ομάδα στηρίζεται στον έλεγχό σου.",
+"Light Bearer":"Με τα Lighthouses συλλέγεις πληροφορίες και στήνεις τη στρατηγική. Είσαι το μυαλό της ομάδας.",
+"Spear Bearer":"Χτυπάς από απόσταση με ακρίβεια. Μία βολή σου μπορεί να αλλάξει τα πάντα.",
+"Fisherman":"Πρώτη γραμμή. Δεν φοβάσαι τη σύγκρουση και ανοίγεις τον δρόμο.",
+"Guide":"Βλέπεις δρόμους που οι άλλοι δεν βλέπουν. Χωρίς εσένα η ομάδα θα χανόταν."
+};
+
+const body=document.getElementById("quizBody");
+let answers=[];
+function render(){
+  const i=answers.length;
+  if(i<QUIZ.length){
+    const [q,opts]=QUIZ[i];
+    body.innerHTML=`<p class="sub">Ερώτηση ${i+1} από ${QUIZ.length}</p><div class="bar"><span style="width:${i/QUIZ.length*100}%"></span></div><h3 tabindex="-1">${q}</h3><div class="opts">${opts.map(([t,p])=>`<button class="btn" data-p="${p}">${t}</button>`).join("")}</div>`;
+    body.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{answers.push(b.dataset.p);render();body.querySelector("h3").focus({preventScroll:true});});
+    return;
+  }
+  const score={};
+  answers.forEach(p=>score[p]=(score[p]||0)+1);
+  const max=Math.max(...Object.values(score));
+  const win=answers.find(p=>score[p]===max); // σε ισοπαλία μετρά η πρώτη απάντηση
+  body.innerHTML=`<div class="result"><p class="sub">Η θέση σου είναι</p><h3 tabindex="-1">${win}</h3><p>${RESULTS[win]}</p><div class="actions"><button class="btn gold" id="see">Δες τους χαρακτήρες της θέσης</button><button class="btn" id="again">Ξανά το quiz</button></div></div>`;
+  document.getElementById("see").onclick=()=>{show(win);document.getElementById("characters").scrollIntoView();};
+  document.getElementById("again").onclick=()=>{answers=[];render();};
+}
+render();
+</script>
+</body>
+</html>
